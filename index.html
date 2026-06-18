@@ -4,106 +4,226 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Меню Ресторана | Gastro Bistro</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Общие стили и обнуление */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcfbfa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #e0e0e0;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Сетка категорий меню */
+        .menu-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #c9a0dc;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Карточка блюда */
+        .menu-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .item-price {
+            color: #b71c1c;
+            font-weight: bold;
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Теги (например, Веганское, Острое) */
+        .tags {
+            display: flex;
+            gap: 5px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .tag-vegan { background: #e8f5e9; color: #2e7d32; }
+        .tag-spicy { background: #ffebee; color: #c62828; }
+
+        /* Подвал */
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 80px;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
 
-    <header class="restaurant-header">
-        <div class="container">
-            <h1 class="logo">Gastro Bistro</h1>
-            <p class="subtitle">Авторская кухня & уютная атмосфера</p>
-        </div>
+    <header>
+        <h1>Gastro Bistro</h1>
+        <p>Изысканные блюда из свежих локальных продуктов</p>
     </header>
 
-    <main class="menu-section">
-        <div class="container">
-            
-            <section class="menu-category">
-                <h2 class="category-title">Закуски</h2>
-                <div class="menu-grid">
-                    
-                    <div class="menu-item">
-                        <div class="item-info">
-                            <h3 class="item-name">Брускетта с томатами и базиликом</h3>
-                            <p class="item-description">Хрустящий багет, спелые томаты, чеснок, оливковое масло, свежий базилик.</p>
-                        </div>
-                        <span class="item-price">350 ₽</span>
-                    </div>
+    <div class="container">
 
-                    <div class="menu-item">
-                        <div class="item-info">
-                            <h3 class="item-name">Сырное плато</h3>
-                            <p class="item-description">Пармезан, дорблю, камамбер, мед, грецкие орехи и виноград.</p>
+        <section class="menu-section">
+            <h2 class="section-title">Закуски</h2>
+            <div class="menu-grid">
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Салат Цезарь" class="item-image">
+                    <div class="item-info">
+                        <div class="item-header">
+                            <span class="item-title">Салат Цезарь</span>
+                            <span class="item-price">420 ₽</span>
                         </div>
-                        <span class="item-price">680 ₽</span>
+                        <p class="item-description">Хрустящие листья романо, сочная куриная грудка гриль, гренки, пармезан и фирменный соус.</p>
                     </div>
-
                 </div>
-            </section>
 
-            <section class="menu-category">
-                <h2 class="category-title">Горячие блюда</h2>
-                <div class="menu-grid">
-                    
-                    <div class="menu-item">
-                        <div class="item-info">
-                            <h3 class="item-name">Стейк Рибай с перечным соусом</h3>
-                            <p class="item-description">Сочный стейк из мраморной говядины, приготовленный на гриле, с гарниром из розмаринового картофеля.</p>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80" alt="Брускетта с томатами" class="item-image">
+                    <div class="item-info">
+                        <div class="item-header">
+                            <span class="item-title">Брускетта с томатами</span>
+                            <span class="item-price">350 ₽</span>
                         </div>
-                        <span class="item-price">1450 ₽</span>
-                    </div>
-
-                    <div class="menu-item">
-                        <div class="item-info">
-                            <h3 class="item-name">Паста Карбонара</h3>
-                            <p class="item-description">Классическая итальянская паста с беконом, желтком, пармезаном и свежемолотым перцем.</p>
+                        <p class="item-description">Поджаренный багет, спелые томаты, базилик, чеснок и капля бальзамического крема.</p>
+                        <div class="tags">
+                            <span class="tag tag-vegan">Веган</span>
                         </div>
-                        <span class="item-price">520 ₽</span>
                     </div>
-
-                    <div class="menu-item">
-                        <div class="item-info">
-                            <h3 class="item-name">Лосось на пару с брокколи</h3>
-                            <p class="item-description">Нежное филе лосося с легким сливочно-лимонным соусом и отварной брокколи.</p>
-                        </div>
-                        <span class="item-price">890 ₽</span>
-                    </div>
-
                 </div>
-            </section>
 
-            <section class="menu-category">
-                <h2 class="category-title">Десерты</h2>
-                <div class="menu-grid">
-                    
-                    <div class="menu-item">
-                        <div class="item-info">
-                            <h3 class="item-name">Домашний Тирамису</h3>
-                            <p class="item-description">Традиционный десерт на основе савоярди, кофе эспрессо и нежного крема маскарпоне.</p>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-title">Горячие блюда</h2>
+            <div class="menu-grid">
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=500&q=80" alt="Стейк Рибай" class="item-image">
+                    <div class="item-info">
+                        <div class="item-header">
+                            <span class="item-title">Стейк Рибай</span>
+                            <span class="item-price">1 200 ₽</span>
                         </div>
-                        <span class="item-price">380 ₽</span>
+                        <p class="item-description">Премиальная говядина зернового откорма, обжаренная на гриле с веточкой розмарина и чесноком.</p>
                     </div>
-
-                    <div class="menu-item">
-                        <div class="item-info">
-                            <h3 class="item-name">Шоколадный фондан</h3>
-                            <p class="item-description">Теплый кекс с жидкой шоколадной начинкой. Подается с шариком ванильного мороженого.</p>
-                        </div>
-                        <span class="item-price">340 ₽</span>
-                    </div>
-
                 </div>
-            </section>
 
-        </div>
-    </main>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="Паста Карбонара" class="item-image">
+                    <div class="item-info">
+                        <div class="item-header">
+                            <span class="item-title">Паста Пикантная</span>
+                            <span class="item-price">490 ₽</span>
+                        </div>
+                        <p class="item-description">Итальянская паста с острыми колбасками, томатным соусом, перечным чили и базиликом.</p>
+                        <div class="tags">
+                            <span class="tag tag-spicy">Острое</span>
+                        </div>
+                    </div>
+                </div>
 
-    <footer class="restaurant-footer">
-        <div class="container">
-            <p>Ждем вас ежедневно с 10:00 до 23:00</p>
-            <p class="footer-contacts">Адрес: ул. Гастрономическая, д. 12 | Тел: +7 (999) 123-45-67</p>
-        </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Gastro Bistro. Все права защищены. | Ул. Вкусная, д. 10</p>
     </footer>
 
 </body>
