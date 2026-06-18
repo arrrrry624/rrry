@@ -1,0 +1,150 @@
+/* Обнуление базовых отступов и настройка шрифтов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f9f6f0; /* Мягкий кремовый оттенок */
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* Ограничивающий контейнер для центрирования контента */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка сайта */
+.restaurant-header {
+    background-color: #1a1a1a; /* Темный благородный цвет */
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 0;
+    border-bottom: 4px solid #c5a880; /* Золотистый акцент */
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #c5a880;
+    letter-spacing: 1px;
+}
+
+/* Секция меню */
+.menu-section {
+    padding: 40px 0;
+}
+
+.menu-category {
+    margin-bottom: 50px;
+}
+
+.category-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Золотистая линия под заголовком категории */
+.category-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #c5a880;
+}
+
+/* Сетка для карточек блюд (CSS Grid) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+}
+
+/* Адаптивность для мобильных устройств (переключение сетки в одну колонку) */
+@media (max-width: 500px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Элемент меню (Flexbox) */
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Эффект при наведении на блюдо */
+.menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.item-info {
+    padding-right: 20px;
+}
+
+.item-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.item-description {
+    font-size: 0.9rem;
+    color: #666666;
+    font-weight: 300;
+}
+
+/* Цена */
+.item-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #c5a880;
+    white-space: nowrap; /* Чтобы валюта не переносилась */
+    background-color: #1a1a1a;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+/* Подвал */
+.restaurant-footer {
+    background-color: #1a1a1a;
+    color: #888888;
+    text-align: center;
+    padding: 40px 0;
+    font-size: 0.9rem;
+    border-top: 1px solid #333333;
+}
+
+.footer-contacts {
+    margin-top: 10px;
+    color: #c5a880;
+}
